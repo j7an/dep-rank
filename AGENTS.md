@@ -175,8 +175,8 @@ request, run the checks that cover every changed area and then the full suite.
   Trivy, and workflow analysis to the shared security workflow.
 - `dependency-safety.yml` handles Dependabot analysis. The status-only
   `dependency-safety-non-bot-gate.yml` supplies the required
-  `dependency-safety / gate` context for non-Dependabot pull requests, including
-  fork pull requests. Preserve this split.
+  `dependency-safety / gate` context for same-repository non-Dependabot pull
+  requests; fork pull requests are not supported. Preserve this split.
 - The shared-workflows caller set is exactly dependency safety, its non-bot gate,
   pre-commit autoupdate, security scan, and tag release. The only shared action is
   `actions/coverage`, used by the `ci.yml` `coverage` job. Keep the set, all
